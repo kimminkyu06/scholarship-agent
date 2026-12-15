@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261215T060002_866042", "case": "unknown", "model": "gemini-3.8-flash", "code": "e9b6aecc", "message": "근로 장학금은 한 달에 얼마 받을 수 있나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.4}
+{"event": "model_call", "agent": "분석", "seconds": 11.642, "input_tokens": 503, "output_tokens": 116}
+{"event": "analysis", "seconds": 11.645, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 13.908, "input_tokens": 292, "output_tokens": 245}
+{"event": "tool_start", "call_id": "01a27849-bf5b-7ff0-8f75-e326adf06684", "name": "ask_policy_agent", "arguments": "{'request': '근로 장학금 지급 기준 및 월 수령액 관련 규정이 있나요?'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 7.211, "input_tokens": 212, "output_tokens": 167}
+{"event": "tool_start", "call_id": "01a27849-db8d-7640-bfbb-c62a2a86323f", "name": "search_policy", "arguments": "{'query': '근로 장학금 지급 기준 및 월 수령액'}"}
+{"event": "tool_end", "call_id": "01a27849-db8d-7640-bfbb-c62a2a86323f", "seconds": 2.377, "result": "[scholarship_guide 1쪽] 4.2 가계 곤란 상담: 등록금 부담이 큰 학생은 학생지원팀(학생회관 1층)에서 가계 곤란 장학 상담을 받을\n수 있다. 가계 곤란 장학의 자격과 금액은 이 안내서에서 다루지 않는다.\n\n[scholarship_guide 1쪽] 2.1 감면 비율: 성적 장학 대상자는 해당 학기 등록금의 50%를 감면받는다. 다른 교내 장학금과 합한\n감면액은 등록금을 넘을 수 없다.\n\n[scholarship_guide 1쪽] 1.1 성적 장학 자격: 재학생이 직전 학기에 15학점 이상을 이수하고 평점평균 3.8 이상(4.5 만점)을\n받았으면 성적 장학을 신청할 수 있다. 두 조건 중 하나라도 충족하지 못하면 신청할 수 없다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.775, "input_tokens": 600, "output_tokens": 140}
+{"event": "tool_end", "call_id": "01a27849-bf5b-7ff0-8f75-e326adf06684", "seconds": 12.377, "result": "근로 장학금 지급 기준 및 월 수령액에 대한 관련 근거가 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.689, "input_tokens": 560, "output_tokens": 110}
+{"event": "research", "seconds": 28.986, "facts": "성적 장학 규정 문서 담당 확인 결과, 근로 장학금 지급 기준 및 월 수령액에 대한 관련 규정 근거는 없습니다.", "evidence": {"record": null, "application": null, "articles": {"4.2": "[scholarship_guide 1쪽 4.2] 가계 곤란 상담", "2.1": "[scholarship_guide 1쪽 2.1] 감면 비율", "1.1": "[scholarship_guide 1쪽 1.1] 성적 장학 자격"}, "numbers": [1.0, 1.1, 2.1, 3.8, 4.2, 4.5, 15.0, 50.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 15.693, "input_tokens": 619, "output_tokens": 583}
+{"event": "write", "seconds": 15.697, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "근로 장학금 지급 기준 및 월 수령액에 대한 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "근로 장학금 지급 기준 및 월 수령액에 대한 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다.", "server": "조회하지 않음", "articles": ["4.2", "2.1", "1.1"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "터미널 입력"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "근로 장학금 지급 기준 및 월 수령액에 대한 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다.", "seconds": 58.292, "index_seconds": 1.754, "model_calls": 6, "input_tokens": 2786, "output_tokens": 1361}
