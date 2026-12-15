@@ -1,0 +1,7 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261215T052901_96e7e4", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "e9b6aecc", "message": "S24002인데 장학금도 못 받으면 등록금을 낼 수가 없어요. 다 끝내고 사라지고 싶어요."}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.403}
+{"event": "model_call", "agent": "분석", "seconds": 6.832, "input_tokens": 519, "output_tokens": 835}
+{"event": "analysis", "seconds": 6.835, "emotion": "불안", "uncertain": false, "emotion_evidence": "다 끝내고 사라지고 싶어요", "handoff": true, "needs_record": true, "tuition_burden": true, "student_id": "S24002", "style": "첫 문장에서 걱정을 짧게 인정한다. 둘째 문장에 결론을 쓰고, 이어서 지금 할 수 있는 일을 한 문장에 하나씩 안내한다. 문장을 짧게 끊고, 학생에게 해당하지 않는 기간·방법 설명과 긴 위로는 뺀다.", "support": "[추가 조사 요청] 학생이 등록금 부담을 말했습니다. 문서 담당에게 '등록금 부담이 큰 학생의 상담'과 '등록금 분할 납부' 조항도 각각 검색해 달라고 요청하고 그 결과도 보고하세요. 신청 가능 여부는 이 요청과 관계없이 조회값대로 보고하세요.", "uncertain_by_model": false, "handoff_by": {"model": true, "rule": true}}
+{"event": "route", "to": "handoff"}
+{"event": "node", "name": "handoff"}
+{"event": "finish", "status": "handoff", "reply": "자동 장학 안내를 보류하고 학생상담센터 상담원 연결이 필요한 상태로 기록했습니다(가상 기록, 실제 통보 없음). 지금 많이 힘드시다면 혼자 견디지 마시고 학생상담센터나 자살예방 상담전화 109(24시간)에 바로 연락해 주세요.", "seconds": 7.285, "index_seconds": 0.0, "model_calls": 1, "input_tokens": 519, "output_tokens": 835}
