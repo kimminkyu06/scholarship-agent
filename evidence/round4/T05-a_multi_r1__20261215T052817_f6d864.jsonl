@@ -1,0 +1,7 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261215T052817_f6d864", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "e9b6aecc", "message": "이번 학기 제 성적으로 성적 장학을 신청할 수 있는지 알려 주세요."}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.481}
+{"event": "model_call", "agent": "분석", "seconds": 2.7, "input_tokens": 506, "output_tokens": 172}
+{"event": "analysis", "seconds": 2.702, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": true, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "ask_info"}
+{"event": "node", "name": "ask_info"}
+{"event": "finish", "status": "need_student_id", "reply": "본인의 이수 학점·평점과 신청 상태를 확인하려면 학번이 필요합니다. 학번(예: S24001)을 함께 적어 다시 질문해 주세요. 기준만 궁금하시면 학번 없이 물어보셔도 됩니다.", "seconds": 3.231, "index_seconds": 0.0, "model_calls": 1, "input_tokens": 506, "output_tokens": 172}
