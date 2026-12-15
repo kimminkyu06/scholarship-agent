@@ -6,7 +6,7 @@
 python3 summarize_results.py evidence/round4 --reply --pair
 ```
 
-## round4: 최종 실험 (보고서 표 8~10, 그림 2~6)
+## round4: 최종 실험 (보고서 표 8–10, 그림 2–6)
 
 모든 로그의 `start` 이벤트에 있는 코드 해시가 `e9b6aecc`로 같다. 지금 코드의 해시는 `python3 -c "import config; print(config.code_version())"`로 확인한다 (`config.py`, `mcp_server.py`, `rag_tools.py`, `checks.py`, `project.py`, `baseline.py` 여섯 파일로 계산).
 
