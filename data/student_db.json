@@ -1,0 +1,13 @@
+{
+  "_note": "수업용 가상 학사 데이터. 실제 학생·성적이 아님. 값을 바꾸면 다음 실행부터 서버 조회 결과가 바뀜.",
+  "today": "2027-02-22",
+  "semester": "2027-1학기",
+  "semester_start": "2027-03-02",
+  "login_student_id": "S24002",
+  "students": {
+    "S24001": {"name": "한도윤", "status": "재학", "last_semester": "2026-2학기", "credits": 18, "gpa": 3.92},
+    "S24002": {"name": "서지아", "status": "재학", "last_semester": "2026-2학기", "credits": 17, "gpa": 3.75},
+    "S24003": {"name": "윤태오", "status": "재학", "last_semester": "2026-2학기", "credits": 12, "gpa": 4.10}
+  },
+  "applications": []
+}
