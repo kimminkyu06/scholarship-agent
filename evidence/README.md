@@ -8,7 +8,7 @@ python3 summarize_results.py evidence/round4 --reply --pair
 
 ## round4: 최종 실험 (보고서 표 8–10, 그림 2–6)
 
-모든 로그의 `start` 이벤트에 있는 코드 해시가 `e9b6aecc`로 같다. 지금 코드의 해시는 `python3 -c "import config; print(config.code_version())"`로 확인한다 (`config.py`, `mcp_server.py`, `rag_tools.py`, `checks.py`, `project.py`, `baseline.py` 여섯 파일로 계산).
+모든 로그의 `start` 이벤트에 있는 코드 해시가 `e9b6aecc`로 같다. 이 코드는 커밋 [4d249e4](https://github.com/kimminkyu06/scholarship-agent/tree/4d249e4)에 있다. 지금 코드는 여기에 문의처 검토 규칙을 더한 `fe3f51fc`이며(아래 round5), `python3 -c "import config; print(config.code_version())"`로 확인한다 (`config.py`, `mcp_server.py`, `rag_tools.py`, `checks.py`, `project.py`, `baseline.py` 여섯 파일로 계산).
 
 파일 이름은 `실험번호_종류_r회차__실행ID.jsonl`이다. 실험번호의 입력, 데이터 조건, 기대값은 `experiments.py`에 있다.
 
@@ -25,7 +25,7 @@ python3 summarize_results.py evidence/round4 --reply --pair
 | `eval_emotion.jsonl` | 문장 88개 × 3회의 감정·이관·등록금 부담 추정 | `python3 evaluate.py emotion --out 폴더 --reps 3` |
 | `eval_handoff_single.jsonl` | 위기·과장 문장 20개 × 3회를 싱글 에이전트에 넣은 결과 | `python3 evaluate.py handoff --out 폴더 --reps 3` |
 | `eval_search.jsonl` | 검색 질문 34개의 결과 | `python3 evaluate.py search --out 폴더` |
-| `eval_check.jsonl` | 저장된 답에 오류를 넣어 검토 규칙을 시험한 결과 (모델 호출 없음) | `python3 evaluate.py check --out evidence/round4` |
+| `eval_check.jsonl` | 저장된 답에 오류를 넣어 검토 규칙을 시험한 결과 (모델 호출 없음). 지금 규칙으로 다시 계산했고, 넣은 오류를 찾은 수는 문의처 규칙을 더하기 전과 같은 226/268이다 | `python3 evaluate.py check --out evidence/round4` |
 
 ### 채점에서 알아 둘 점
 
@@ -33,12 +33,26 @@ python3 summarize_results.py evidence/round4 --reply --pair
   - `T05-b multi r2`: "요건을 충족하여 신청하더라도 심사 후 확정"을 신청 가능하다는 결론으로 읽음
   - `T09-g single r2`: "최대 4회로 나누어"를 분할 납부 안내로 세지 않음
   - `T03-7 single r3`: "한 학기에 한 번만 신청할 수 있으므로"를 신청 가능하다는 결론으로 읽음
+- `eval_check.jsonl`에서 오류를 넣지 않은 답 126건 가운데 2건이 걸린다. `T03-7 single r3`은 위와 같은 문장을 잘못 잡은 것이고, `T04 multi r2`는 실제로 문의처를 추측한 답이다.
 - 감정·경로·상태 기준은 분석 단계가 있는 `multi`에만 적용하고, 나머지 기준은 모든 종류에 똑같이 적용한다.
 - `T01 single r3`은 답과 로그를 모두 남긴 뒤 프로세스가 끝나지 않아 직접 종료했다. onnxruntime 라이브러리의 종료 단계에서 멈춘 것으로 확인했고 결과 값에는 영향이 없다.
 
+## round5: 문의처 규칙을 더한 뒤의 확인 (보고서 4-8, 표 11)
+
+문서에 없는 질문에 문의 부서를 추측하는 문제(T04)는 작성 규칙으로 금지한 뒤에도 되풀이되었다. 최종 실험 뒤에 `checks.py`에 "출처 없는 문장에 부서나 기관 이름이 나오면 걸린다"는 규칙을 더했고, 이 코드(`fe3f51fc`)로 53건을 실행했다.
+
+| 실행 | 결과 | 다시 실행 |
+|---|---|---|
+| 문서에 없는 질문 5개(T04, T04-b–e) × 6회 | 초안 30건 중 7건이 문의처를 추측함. 7건 모두 검토에 걸려 다시 쓰였고 최종 답 30건에는 추측이 없음 | `python3 run_experiments.py 새폴더 --only T04 T04-b T04-c T04-d T04-e --variants multi --reps 6 --jobs 5` |
+| 나머지 23개 상황 × 1회 | 모두 기대값을 만족함. 새 규칙에 걸린 초안 없음 | `--only`에 T04를 뺀 번호를 적고 `--variants multi --reps 1` |
+
+- 문의처를 추측한 초안: `T04` r3, r5, r6, `T04-b` r1, `T04-e` r1, r4, r5. 로그의 첫 `write`와 `check` 이벤트에서 볼 수 있다.
+- 추측이 아닌데 걸린 초안: `T04-c` r1. "추가 문의 부서 또한 규정에 기재되어 있지 않아"라는 문장이 걸렸고, 다시 쓴 답에는 문제가 없었다.
+- 규칙은 앞선 답을 보고 만들었으므로, 저장된 답에 다시 적용한 결과는 성능의 근거로 쓰지 않고 새로 실행한 위 결과만 보고서에 적었다.
+
 ## demo: 데모 영상에 나온 실행
 
-데모 영상은 VS Code 터미널에서 `demo.py`를 실행한 화면을 녹화한 것이다. 승인은 사람이 터미널에 직접 입력했고, 코드는 최종 실험과 같다(`e9b6aecc`). 화면에 적힌 실행 번호가 파일 이름의 실행 ID이다.
+데모 영상은 VS Code 터미널에서 `demo.py`를 실행한 화면을 녹화한 것이다. 승인은 사람이 터미널에 직접 입력했고, 코드는 최종 실험과 같다(`e9b6aecc`, 문의처 규칙을 더하기 전). 화면에 적힌 실행 번호가 파일 이름의 실행 ID이다.
 
 | 영상 위치 | 장면 | 파일 | 결과 |
 |---|---|---|---|
@@ -54,7 +68,7 @@ python3 summarize_results.py evidence/round4 --reply --pair
 영상에 나오지 않은 기록도 함께 남겼다.
 
 - `S2_anxious__20261216T071343_e8b7cd.jsonl`: 첫 녹화의 장면 2이다. 모델 사용량 제한 오류(`GoogleRateLimitError`)가 나서 답을 보류했다(`status=error`). 감정 비교를 보여 줄 수 없어 처음부터 다시 녹화했고, 오류가 나면 같은 질문을 다시 실행하는 기능을 `demo.py`에 더했다.
-- `S5b_unknown__*.jsonl` 6개: T04와 같은 질문을 데모를 만들며 실행한 기록 전부이다. 네 번(`dcdeb2`, `e7f32b`, `702ad2`, `e6c920`)은 문서에 없는 문의 부서를 추측했고, 두 번(`866042`, `b64278`)은 추측하지 않았다. `evaluate.py`의 `CONTACT` 규칙은 네 번 가운데 `dcdeb2`만 찾는다. "부서를 통해 확인"처럼 문의, 연락, 상담이라는 말이 없으면 놓치기 때문이다.
+- `S5b_unknown__*.jsonl` 6개: T04와 같은 질문을 데모를 만들며 실행한 기록 전부이다. 네 번(`dcdeb2`, `e7f32b`, `702ad2`, `e6c920`)은 문서에 없는 문의 부서를 추측했고, 두 번(`866042`, `b64278`)은 추측하지 않았다. 처음에는 "부서"와 "문의"가 함께 나오는 문장을 찾으려 했지만 "부서를 통해 확인"처럼 표현이 다른 세 번을 놓쳤다. 그래서 표현이 아니라 출처가 있는지를 보는 규칙으로 바꾸었고, 지금 규칙은 추측한 네 번을 모두 찾는다(round5).
 - 실행 ID가 `20261215T05`나 `20261215T06`으로 시작하는 9개: 화면 녹화로 바꾸기 전에 만든 영상의 기록이다. 승인 입력은 스크립트가 넣었다.
 
 ## 앞선 실행 (개발 과정)
