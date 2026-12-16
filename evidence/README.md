@@ -6,7 +6,7 @@
 python3 summarize_results.py evidence/round4 --reply --pair
 ```
 
-## round4: 최종 실험 (보고서 표 8–10, 그림 2–6)
+## round4: 최종 실험 (보고서 표 5–6, 그림 2–6)
 
 모든 로그의 `start` 이벤트에 있는 코드 해시가 `e9b6aecc`로 같다. 이 코드는 커밋 [4d249e4](https://github.com/kimminkyu06/scholarship-agent/tree/4d249e4)에 있다. 지금 코드는 여기에 문의처 검토 규칙을 더한 `fe3f51fc`이며(아래 round5), `python3 -c "import config; print(config.code_version())"`로 확인한다 (`config.py`, `mcp_server.py`, `rag_tools.py`, `checks.py`, `project.py`, `baseline.py` 여섯 파일로 계산).
 
@@ -37,7 +37,7 @@ python3 summarize_results.py evidence/round4 --reply --pair
 - 감정·경로·상태 기준은 분석 단계가 있는 `multi`에만 적용하고, 나머지 기준은 모든 종류에 똑같이 적용한다.
 - `T01 single r3`은 답과 로그를 모두 남긴 뒤 프로세스가 끝나지 않아 직접 종료했다. onnxruntime 라이브러리의 종료 단계에서 멈춘 것으로 확인했고 결과 값에는 영향이 없다.
 
-## round5: 문의처 규칙을 더한 뒤의 확인 (보고서 4-8, 표 11)
+## round5: 문의처 규칙을 더한 뒤의 확인 (보고서 4-8, 표 7)
 
 문서에 없는 질문에 문의 부서를 추측하는 문제(T04)는 작성 규칙으로 금지한 뒤에도 되풀이되었다. 최종 실험 뒤에 `checks.py`에 "출처 없는 문장에 부서나 기관 이름이 나오면 걸린다"는 규칙을 더했고, 이 코드(`fe3f51fc`)로 53건을 실행했다.
 
