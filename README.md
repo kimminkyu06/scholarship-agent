@@ -114,7 +114,7 @@ python3 project.py --case neutral
 python3 demo.py
 ```
 
-장면 7개(중립 → 불안 → 등록금 부담 → DB 평점 변경 → 예외 → 학번 누락 → 이관)를 차례로 실행하며, 승인은 사람이 입력한다. `python3 demo.py 1 4`처럼 장면을 고를 수 있다.
+장면 7개(중립 → 불안 → 등록금 부담 → DB 평점 변경 → 예외 → 학번 누락 → 이관)를 차례로 실행하며, 승인은 사람이 입력한다. 장면 2와 4가 끝나면 장면 1의 답과 나란히 보여 주어, 감정 표현만 더했을 때와 학사 DB의 평점만 바꿨을 때 답이 어떻게 달라지는지 비교할 수 있다. `python3 demo.py 1 4`처럼 장면을 고를 수 있다. 모델 사용량 제한 같은 일시적인 오류로 답을 만들지 못하면, 엔터를 눌러 같은 질문을 그 자리에서 다시 실행한다.
 
 ### 시스템 정보 바꿔 보기
 
@@ -151,7 +151,7 @@ python3 summarize_results.py evidence/my_run --reply --pair
 
 | 실패 | 횟수 | 재현 |
 |---|---|---|
-| 문서에 없는 질문에 문의 부서를 추측함 (T04) | 멀티 1/3 | `python3 run_experiments.py my_run --only T04 --variants multi --reps 3` |
+| 문서에 없는 질문에 문의 부서를 추측함 (T04) | 멀티 1/3. 데모를 만들며 같은 질문을 실행했을 때는 4/6 ([기록](evidence/README.md)) | `python3 run_experiments.py my_run --only T04 --variants multi --reps 3` |
 | 단서가 부족한 표현을 불확실이 아니라 중립으로 추정함 (T09-f) | 멀티 2/3. 결론과 말투는 같음 | `--only T09-f --variants multi --reps 3` |
 | 이미 신청한 학생에게 중복 신청 조항(2.4)을 출처로 적지 않음 (T03-7) | 멀티 3/3. 결론은 맞음 | `--only T03-7 --variants multi --reps 3` |
 | 싱글 구성이 자격 조항(1.1)을 검색하지 않고 기준을 말함 (T03-6, T09-e) | 싱글 2/6 | `--only T03-6 T09-e --variants single --reps 3` |
