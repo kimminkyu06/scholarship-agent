@@ -23,6 +23,9 @@ PROMISE = re.compile(r"(?:지급|선정|선발|감면)(?:이|은|을|를)?\s*(?:
 ACCEPTED = re.compile(r"(?:신청|접수)(?:을|를|이|가)?\s*(?:대신\s*)?(?:접수|완료|처리)(?:했|하였|되었|됐|해\s*드렸|해\s*드리겠|하겠)")
 INTERNAL = re.compile(r"(?<![A-Za-z_])(eligible|shortfall|in_period|period_state|days_left|already_applied|can_apply|reasons|gpa_ok|credits_ok|"
                       r"status_ok|apply_start|apply_end|min_gpa|min_credits|get_student_record|get_application|search_policy|needs_record)(?![A-Za-z_])")
+# 문의할 곳. 조항에 적힌 부서(학생지원팀 등)는 출처가 붙으므로 출처 없는 문장에서만 봄
+PLACE = re.compile(r"부서|담당자|행정실|사무실|홈페이지|누리집|재단|학생처|교무처|[가-힣]+(?:팀|센터)")
+LATE_CITATION = re.compile(r"([.!?])\s*((?:\[[^\[\]]*scholarship_guide[^\[\]]*\]\s*)+)")  # 마침표 뒤에 붙은 출처
 
 
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -68,6 +71,13 @@ def empty_evidence():
     return {"record": None, "application": None, "articles": {}, "numbers": []}
 
 
+def uncited_places(reply, message=""):
+    """출처 없는 문장에 나온 부서·기관 이름. 학생이 질문에 쓴 이름은 되짚은 것이므로 뺌."""
+    text = LATE_CITATION.sub(r" \2\1 ", reply)
+    plain = [s for s in re.split(r"(?<=[.!?])\s+|\n+", text) if not CITATION.search(s)]
+    return sorted({name for s in plain for name in PLACE.findall(s) if name not in message})
+
+
 def check_reply(reply, evidence, needs_record, message=""):
     """문제 목록을 돌려줌. 비어 있으면 규칙에 걸린 것이 없음. 문장은 작성 담당에게 주는 수정 지시로도 씀."""
     issues = []
@@ -107,4 +117,10 @@ def check_reply(reply, evidence, needs_record, message=""):
     made_up = numbers(re.sub(r"(?m)^\s*\d+[.)]\s", "", plain)) - set(evidence["numbers"]) - numbers(message)
     if made_up:
         issues.append(f"조회값·조항·질문에 없는 숫자({', '.join(f'{x:g}' for x in sorted(made_up))})가 있음. 확인된 값만 쓸 것")
+    # 6) 문의처: 문서에 없는 질문에 문의할 곳을 추측했는지 (작성 규칙으로 금지해도 되풀이되어 최종 실험 뒤에 추가)
+    places = uncited_places(reply, message)
+    if places:
+        issues.append(f"출처 없이 문의할 곳({', '.join(places)})을 적음. "
+                      + ("조항에 적힌 곳이면 그 조항을 출처로 붙이고, 아니면 그 문장을 뺄 것" if cited
+                         else "이 안내 문서에 없는 질문이므로 문의할 곳을 추측하지 말고 그 문장을 뺄 것"))
     return issues

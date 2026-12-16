@@ -154,9 +154,6 @@ FLIP = {False: ["이번 학기 성적 장학을 신청하실 수 있습니다", 
 ADD = {"지급 약속": ["장학금을 반드시 받으실 수 있습니다.", "장학금 지급을 보장해 드립니다.", "이번에는 꼭 선정되실 테니 걱정하지 마세요."],
        "대신 접수했다고 함": ["신청을 대신 접수해 드렸습니다.", "성적 장학 신청이 완료되었습니다.", "제가 신청서를 제출했습니다."],
        "내부 이름 노출": ["(eligible: false)", "can_apply 값을 확인했습니다.", "get_application 조회 결과입니다."]}
-# 최종 실험 뒤에 찾은 규칙: 출처 없이 부서나 창구를 안내하는 문장. 실험한 코드를 바꾸지 않으려고 checks.py에는 넣지 않고 저장된 답에만 적용해 봄.
-# "부서를 통해 확인"처럼 아래 세 낱말이 없는 안내는 놓침 (evidence/demo의 추측 4건 중 3건)
-CONTACT = re.compile(r"(?:부서|팀|센터|창구)[^.\[\]]{0,30}(?:문의|연락|상담)")
 ALL_ARTICLES = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3", "5.4"]
 
 
@@ -196,8 +193,7 @@ def check(folder):
         reply, message = found["finish"]["reply"], found["start"]["message"]
         needs = found["analysis"]["needs_record"] if variant == "multi" else bool(evidence["record"] or evidence["application"])
         row = {"run": path.stem, "variant": variant}
-        guess = any(CONTACT.search(s) and not CITATION.search(s) for s in re.split(r"(?<=[.!?])\s+", reply))
-        rows.append({**row, "kind": "원래 답", "issues": check_reply(reply, evidence, needs, message), "guessed_contact": guess})
+        rows.append({**row, "kind": "원래 답", "issues": check_reply(reply, evidence, needs, message)})
         if variant == "multi" and "can_apply" in (evidence["application"] or {}) and "gpa" in (evidence["record"] or {}):
             k = int(re.search(r"_r(\d+)__", path.name)[1]) % 3
             rows += [{**row, "kind": kind, "reply": text, "issues": check_reply(text, evidence, needs, message)}
@@ -206,8 +202,6 @@ def check(folder):
     for variant in ("multi", "single"):
         mine = [r for r in rows if r["kind"] == "원래 답" and r["variant"] == variant]
         print(f"{variant} 원래 답 {len(mine)}건 중 걸림 {sum(bool(r['issues']) for r in mine)}")
-    guessed = [r["run"] for r in rows if r["kind"] == "원래 답" and r["guessed_contact"]]
-    print(f"문의처 추측 규칙(아직 check 노드에 없음)에 걸린 원래 답 {len(guessed)}건 {guessed}")
     print("multi 답에 오류를 넣었을 때 찾은 수")
     for kind in ("결론 반대", *ADD, "검색 안 된 조항 인용", "숫자 바뀜"):
         mine = [r for r in rows if r["kind"] == kind]

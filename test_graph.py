@@ -169,6 +169,13 @@ async def test_check_rules():
     denied = {**evidence(), "record": {"error": "x"}, "application": {"error": "x"}}
     assert "조회하지 못했는데" in check_reply(GOOD_YES, denied, True)[0]
     assert check_reply("본인 학번이 아니거나 없는 학번이라 조회할 수 없습니다.", denied, True) == []
+    # 문서에 없는 질문: 출처 없이 문의할 곳을 적으면 걸리고, 조항에 적힌 곳이거나 학생이 질문에 쓴 이름이면 걸리지 않음
+    policy, none = {**empty_evidence(), "articles": evidence()["articles"]}, "근로 장학금은 이 안내 문서에 없어 답할 수 없습니다."
+    for guess in ("담당 부서로 문의하시기 바랍니다.", "학생지원팀을 통해 확인해 주세요.", "재단 홈페이지를 참고하세요."):
+        assert "문의할 곳" in check_reply(f"{none} {guess}", policy, False)[0]
+    assert check_reply(none, policy, False) == []
+    assert check_reply("등록금 부담이 크면 학생지원팀에서 상담받을 수 있습니다. [scholarship_guide 1쪽 4.1]", policy, False) == []
+    assert check_reply("담당 부서는 이 안내 문서에 없어 답할 수 없습니다.", policy, False, "근로 장학 담당 부서가 어디예요?") == []
 
 
 async def test_evidence_from_tool_messages():

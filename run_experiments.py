@@ -19,7 +19,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from experiments import EXPERIMENTS
+from experiments import ALL_CASES, EXPERIMENTS
 from summarize_results import judge, summarize
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ def command(variant, test):
 
 
 def run_one(test_id, variant, rep, out_dir):
-    test = EXPERIMENTS[test_id]
+    test = ALL_CASES[test_id]
     name = f"{test_id}_{variant}_r{rep}"
     with tempfile.TemporaryDirectory(prefix="hanbit_") as tmp:
         work = Path(tmp)
@@ -76,7 +76,7 @@ def run_one(test_id, variant, rep, out_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder")
-    parser.add_argument("--only", nargs="+", choices=list(EXPERIMENTS), default=list(EXPERIMENTS))
+    parser.add_argument("--only", nargs="+", choices=list(ALL_CASES), default=list(EXPERIMENTS))
     parser.add_argument("--variants", nargs="+", default=["multi", "single"],
                         choices=["multi", "single", "multi_no_style", "rag_only"])
     parser.add_argument("--reps", type=int, default=1)

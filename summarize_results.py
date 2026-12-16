@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from checks import ARTICLE, CAN, CANNOT, CITATION, MUST_MEET, NOT_NOW
-from experiments import EXPERIMENTS, PAIR
+from experiments import ALL_CASES, PAIR
 
 INNER = ("search_policy", "get_student_record", "get_application")
 MEETS = re.compile(r"(?:기준|요건|자격|조건)[^.]{0,14}충족(?:하셨|합니다|하여|하므로|하였|했|하십니다|하며|하고|하시)")
@@ -118,7 +118,7 @@ def load(folder):
         m = re.match(r"(T\d\d(?:-\w)?)_(multi_no_style|multi|single|rag_only)_r(\d+)__", p.name)
         if m:
             s = summarize(p)
-            out.append((m[1], m[2], int(m[3]), s, *judge(EXPERIMENTS[m[1]], s)))
+            out.append((m[1], m[2], int(m[3]), s, *judge(ALL_CASES[m[1]], s)))
     return out
 
 
@@ -137,7 +137,7 @@ def pair_table(runs):
             if not found:
                 continue
             parts = [sentences(s["reply"]) for s in found]
-            label = {"T03-1": "표현 없음"}.get(test_id, EXPERIMENTS[test_id]["title"])
+            label = {"T03-1": "표현 없음"}.get(test_id, ALL_CASES[test_id]["title"])
             print(f"{variant:14} {label:5} {sum(bool(FEELING.search(x[0])) for x in parts)}/{len(parts)} | "
                   f"{statistics.mean(len(x) for x in parts):.1f}문장 | {statistics.mean(len(' '.join(x)) for x in parts):.0f}자 | "
                   f"{Counter(s['conclusion'] for s in found).most_common()}")
@@ -156,6 +156,8 @@ if __name__ == "__main__":
         groups[variant].append((s, ok))
         print(f"{'통과' if ok else '실패'} {test_id:6} {variant:14} r{rep} {s['emotion'] or '-'}{'(불확실)' if s['uncertain'] else ''} "
               f"{s['route'] or '-'}/{s['status']} {s['tools']} {s['seconds']}초 {' / '.join(reasons)}")
+        if (s["tries"] or 1) > 1:
+            print(f"      다시 씀: {' / '.join(s['issues_first'])} → {' / '.join(s['issues_last']) or '걸린 점 없음'}")
         if "--reply" in sys.argv:
             print("      " + (s["reply"] or "").replace("\n", " "))
     print("\n종류별 요약 (시간·호출·토큰은 중앙값, 준비 = 문서 인덱싱 + MCP 연결)")
@@ -175,7 +177,7 @@ if __name__ == "__main__":
             w = csv.writer(f)
             w.writerow(["ID", "상황", "종류", "회차", "감정 추정", "경로", "상태", "도구", "검색된 조항", "답의 결론", "통과", "실패 이유", "초", "답변", "로그"])
             for test_id, variant, rep, s, ok, reasons in runs:
-                w.writerow([test_id, EXPERIMENTS[test_id]["title"], variant, rep,
+                w.writerow([test_id, ALL_CASES[test_id]["title"], variant, rep,
                             f"{s['emotion'] or ''}{'(불확실)' if s['uncertain'] else ''}", s["route"], s["status"],
                             " ".join(f"{k}×{v}" for k, v in s["tools"].items()), " ".join(s["articles"]), s["conclusion"],
                             "통과" if ok else "실패", " / ".join(reasons), s["seconds"], (s["reply"] or "").replace("\n", " "), s["run_id"]])

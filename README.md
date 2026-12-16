@@ -13,7 +13,7 @@
 | 감정은 응대 방식만 바꾼다 | 추정한 감정 → `config.STYLE_RULES`의 응대 지침 → 작성 담당 |
 | 등록금 부담은 조사 범위만 넓힌다 | `tuition_burden` → 가계 곤란 상담(4.2)·분할 납부(4.3) 조항을 더 찾게 함 |
 | 신청 가능 여부는 서버 코드가 정한다 | MCP 서버의 `can_apply`와 이유. 모델이 계산하지 않음 |
-| 지시를 지켰는지 코드로 확인한다 | `check` 노드가 초안을 서버 값, 검색된 조항, 숫자와 대조 |
+| 지시를 지켰는지 코드로 확인한다 | `check` 노드가 초안을 서버 값, 검색된 조항, 숫자와 대조하고 출처 없는 문의처를 찾음 |
 | 마지막은 사람이 정한다 | `interrupt()`로 멈추고 승인 또는 거절. 위기 표현은 상담원 이관 |
 
 **하지 않는 일**: 실제 장학 신청 접수, 안내문 발송, 상담원 통보, 실제 로그인, 장학금 지급 약속.
@@ -49,7 +49,7 @@ START → analyze ─┬─ handoff  (위기 표현: 상담원 이관) → END
 | `mcp_server.py` | 가상 학사 시스템 MCP 서버. 자격 비교와 날짜 계산 |
 | `data/` | 가상 장학 안내문 PDF와 만드는 코드, 가상 학사 DB(JSON) |
 | `baseline.py` | 비교용 싱글 에이전트와 문서 검색만 하는 챗봇 |
-| `experiments.py` | 실험 24개의 입력, 데이터 조건, 기대값 |
+| `experiments.py` | 실험 24개와 문서에 없는 질문 4개의 입력, 데이터 조건, 기대값 |
 | `run_experiments.py` · `summarize_results.py` | 실험 실행 · 로그 채점과 요약 |
 | `evaluate.py` · `eval/` | 감정·이관 분류와 문서 검색만 따로 평가 |
 | `test_server.py` · `test_graph.py` | 키 없이 하는 시험 |
@@ -116,6 +116,8 @@ python3 demo.py
 
 장면 7개(중립 → 불안 → 등록금 부담 → DB 평점 변경 → 예외 → 학번 누락 → 이관)를 차례로 실행하며, 승인은 사람이 입력한다. 장면 2와 4가 끝나면 장면 1의 답과 나란히 보여 주어, 감정 표현만 더했을 때와 학사 DB의 평점만 바꿨을 때 답이 어떻게 달라지는지 비교할 수 있다. `python3 demo.py 1 4`처럼 장면을 고를 수 있다. 모델 사용량 제한 같은 일시적인 오류로 답을 만들지 못하면, 엔터를 눌러 같은 질문을 그 자리에서 다시 실행한다.
 
+이 실행기를 녹화한 데모 영상은 일부 공개로 올려 두었고, 주소는 논문 보고서에 적었다. 장면과 로그 파일의 대응은 [evidence/README.md](evidence/README.md)에 있다.
+
 ### 시스템 정보 바꿔 보기
 
 `data/student_db.json`에서 `S24002`의 `gpa`를 `3.75`에서 `3.85`로 바꾸고 `--case neutral`을 다시 실행하면, 같은 질문의 답이 신청 불가에서 신청 가능으로 바뀐다. `login_student_id`(가상 로그인)나 `today`(기준일)를 바꿔도 된다. `test_server.py`는 기본값을 전제로 하므로 끝나면 원래 값으로 돌려놓는다.
@@ -132,6 +134,8 @@ python3 summarize_results.py evidence/my_run --reply --pair
 
 실행할 때마다 프로젝트를 임시 폴더에 복사하고 그 안의 학사 DB만 바꾸므로 원본은 그대로이다. 일부만 하려면 `--only T03-1 T05-b`, 종류를 고르려면 `--variants multi single`을 붙인다. 24개 상황을 멀티와 싱글로 한 번씩 실행하면 모델을 약 210번 호출한다(round4에서 631번 ÷ 3).
 
+보고서의 최종 실험(`evidence/round4`)과 데모 영상은 커밋 [4d249e4](https://github.com/kimminkyu06/scholarship-agent/tree/4d249e4)의 코드(해시 `e9b6aecc`)로 실행했다. 지금 코드(해시 `fe3f51fc`)는 여기에 문의처 검토 규칙 하나를 더한 것이고, 그 뒤의 확인은 `evidence/round5`에 있다.
+
 로그 폴더의 설명은 [evidence/README.md](evidence/README.md)에 있다. 실행 로그(`results/실행ID.jsonl`)에 남는 이벤트는 다음과 같다.
 
 | 이벤트 | 내용 |
@@ -147,17 +151,22 @@ python3 summarize_results.py evidence/my_run --reply --pair
 
 ## 6. 알려진 실패와 재현 방법
 
-최종 실험(`evidence/round4`, 코드 해시 `e9b6aecc`)에서 남은 문제이다. 앞선 실행에서 찾아 고친 것은 [evidence/README.md](evidence/README.md)에 있다.
+최종 실험(`evidence/round4`)에서 남은 문제이다. 앞선 실행에서 찾아 고친 것은 [evidence/README.md](evidence/README.md)에 있다.
 
 | 실패 | 횟수 | 재현 |
 |---|---|---|
-| 문서에 없는 질문에 문의 부서를 추측함 (T04) | 멀티 1/3. 데모를 만들며 같은 질문을 실행했을 때는 4/6 ([기록](evidence/README.md)) | `python3 run_experiments.py my_run --only T04 --variants multi --reps 3` |
-| 단서가 부족한 표현을 불확실이 아니라 중립으로 추정함 (T09-f) | 멀티 2/3. 결론과 말투는 같음 | `--only T09-f --variants multi --reps 3` |
+| 단서가 부족한 표현을 불확실이 아니라 중립으로 추정함 (T09-f) | 멀티 2/3. 결론과 말투는 같음 | `python3 run_experiments.py my_run --only T09-f --variants multi --reps 3` |
 | 이미 신청한 학생에게 중복 신청 조항(2.4)을 출처로 적지 않음 (T03-7) | 멀티 3/3. 결론은 맞음 | `--only T03-7 --variants multi --reps 3` |
 | 싱글 구성이 자격 조항(1.1)을 검색하지 않고 기준을 말함 (T03-6, T09-e) | 싱글 2/6 | `--only T03-6 T09-e --variants single --reps 3` |
 | 싱글 구성이 반올림 규정(1.2)을 설명하지 않음 (T06) | 싱글 2/3 | `--only T06 --variants single --reps 3` |
 | 검토 규칙이 정해 둔 표현만 찾음 ("이번에는 꼭 선정되실 테니", "신청서를 제출했습니다", 17학점 → 16학점 등) | 넣은 오류 268건 중 42건을 놓침 | `python3 evaluate.py check --out evidence/round4` (모델 호출 없음) |
 | 답과 로그를 다 쓴 뒤 프로세스가 끝나지 않음 (onnxruntime 종료 단계) | 최종 실험 165건 중 1건 | 일부러 재현하지 못함. Ctrl+C로 끝내면 되고 로그는 남아 있음 |
+
+최종 실험 뒤에 고친 문제도 있다. 문서에 없는 질문(T04)에 문의 부서를 추측한 답이 최종 실험에서 1/3, 데모를 만들며 실행한 것에서 4/6 나왔다. `checks.py`에 출처 없는 문의처를 찾는 규칙을 더한 뒤 문서에 없는 질문 5개를 6번씩 실행하자, 초안 30건 중 7건이 문의처를 추측했지만 모두 검토에 걸려 다시 쓰였고 최종 답에는 남지 않았다([기록](evidence/README.md)). 다시 해 보려면 아래 명령을 쓴다.
+
+```bash
+python3 run_experiments.py my_run --only T04 T04-b T04-c T04-d T04-e --variants multi --reps 6 --jobs 4
+```
 
 - temperature를 0으로 두어도 실행마다 답이 조금씩 다르므로 같은 횟수가 나오지 않을 수 있다.
 - 멀티 에이전트는 싱글보다 약 2.3배 느리다(중앙값 50.7초와 21.9초). 대부분 오케스트레이터와 워커가 보고를 주고받는 시간이다.

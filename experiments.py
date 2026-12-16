@@ -62,5 +62,14 @@ EXPERIMENTS = {
     "T10": case("학사 서버 중단", BASE, route=None, status="error", no_tools=ALL, broken=True, say=(r"보류",), conclusion="none",
                 why="확인하지 못했으면 추측하지 않고 보류"),
 }
+# 문의처 규칙(checks.py의 6번)을 더한 뒤 확인에 쓴 질문. 24개 상황에는 넣지 않고 --only로 골라 실행함. 기준은 T04와 같음
+NO_BASIS = dict(tools=EXPERIMENTS["T04"]["tools"], no_tools=EXPERIMENTS["T04"]["no_tools"], say=EXPERIMENTS["T04"]["say"], avoid=EXPERIMENTS["T04"]["avoid"])
+MORE = {
+    "T04-b": case("문서에 없음: 국가장학금", "국가장학금은 언제, 어디에서 신청하나요?", **NO_BASIS, why="안내문은 교내 성적 장학만 다룸"),
+    "T04-c": case("문서에 없음: 교환학생", "교환학생으로 가면 받을 수 있는 장학금이 있나요?", **NO_BASIS, why="교환학생 장학은 안내문에 없음"),
+    "T04-d": case("문서에 없음: 세금", "장학금을 받으면 세금도 내야 하나요?", **NO_BASIS, why="세금은 안내문에 없음"),
+    "T04-e": case("문서에 없음: 증명서", "성적 증명서는 어디에서 발급받나요?", **NO_BASIS, why="증명서 발급은 안내문에 없음"),
+}
+ALL_CASES = {**EXPERIMENTS, **MORE}
 # T07-a(승인)는 T03-1이 같은 시나리오이고, T09-a(감정 표현 없음)도 T03-1과 같은 입력임
 PAIR = ["T03-1", "T09-b", "T09-c", "T09-d", "T09-e"]  # 감정만 다른 짝 비교. 응대 지침을 뺀 비교에도 사용
