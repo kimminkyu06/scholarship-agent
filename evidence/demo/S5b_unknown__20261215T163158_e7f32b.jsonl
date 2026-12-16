@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261215T163158_e7f32b", "case": "unknown", "model": "gemini-3.8-flash", "code": "e9b6aecc", "message": "근로 장학금은 한 달에 얼마 받을 수 있나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.402}
+{"event": "model_call", "agent": "분석", "seconds": 18.687, "input_tokens": 503, "output_tokens": 145}
+{"event": "analysis", "seconds": 18.691, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 19.687, "input_tokens": 292, "output_tokens": 422}
+{"event": "tool_start", "call_id": "01a27a8c-7c75-7f22-9ca7-75b50674267c", "name": "ask_policy_agent", "arguments": "{'request': '근로 장학금 지급액 및 한 달 수령 가능 금액 규정'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.508, "input_tokens": 210, "output_tokens": 203}
+{"event": "tool_start", "call_id": "01a27a8c-8647-7dd3-8507-39c70ee7af7b", "name": "search_policy", "arguments": "{'query': '근로 장학금 지급액 수령 금액'}"}
+{"event": "tool_end", "call_id": "01a27a8c-8647-7dd3-8507-39c70ee7af7b", "seconds": 2.383, "result": "[scholarship_guide 1쪽] 3.2 결과 안내: 심사 결과는 개강 후 2주 안에 학생 포털에 공지된다. 감면액은 등록금 고지서에\n반영된다.\n\n[scholarship_guide 1쪽] 2.4 중복 신청: 한 학기에 성적 장학은 한 번만 신청할 수 있다. 이미 신청한 학생은 신청 내역에서 처리\n상태를 확인한다.\n\n[scholarship_guide 1쪽] 2.1 감면 비율: 성적 장학 대상자는 해당 학기 등록금의 50%를 감면받는다. 다른 교내 장학금과 합한\n감면액은 등록금을 넘을 수 없다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.836, "input_tokens": 576, "output_tokens": 126}
+{"event": "tool_end", "call_id": "01a27a8c-7c75-7f22-9ca7-75b50674267c", "seconds": 7.737, "result": "근로 장학금 지급액 및 한 달 수령 가능 금액과 관련된 규정 근거는 성적 장학 안내 문서 내에 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 3.887, "input_tokens": 748, "output_tokens": 161}
+{"event": "research", "seconds": 31.321, "facts": "근로 장학금 지급액 및 월 수령 가능 금액과 관련된 규정은 성적 장학 안내 규정 문서에 포함되어 있지 않아 확인되지 않습니다. 해당 내용은 근로 장학 담당 부서(학생지원팀 등)를 통해 별도로 확인하시기 바랍니다.", "evidence": {"record": null, "application": null, "articles": {"3.2": "[scholarship_guide 1쪽 3.2] 결과 안내", "2.4": "[scholarship_guide 1쪽 2.4] 중복 신청", "2.1": "[scholarship_guide 1쪽 2.1] 감면 비율"}, "numbers": [1.0, 2.0, 2.1, 2.4, 3.2, 50.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 8.499, "input_tokens": 638, "output_tokens": 720}
+{"event": "write", "seconds": 8.502, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "근로 장학금 지급액 및 월 수령 가능 금액에 관한 규정은 본 성적 장학 안내 문서에 포함되어 있지 않아 답변드릴 수 없습니다. 해당 내용은 근로 장학 담당 부서(학생지원팀 등)를 통해 별도로 확인하시기 바랍니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "근로 장학금 지급액 및 월 수령 가능 금액에 관한 규정은 본 성적 장학 안내 문서에 포함되어 있지 않아 답변드릴 수 없습니다. 해당 내용은 근로 장학 담당 부서(학생지원팀 등)를 통해 별도로 확인하시기 바랍니다.", "server": "조회하지 않음", "articles": ["3.2", "2.4", "2.1"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "터미널 입력"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "근로 장학금 지급액 및 월 수령 가능 금액에 관한 규정은 본 성적 장학 안내 문서에 포함되어 있지 않아 답변드릴 수 없습니다. 해당 내용은 근로 장학 담당 부서(학생지원팀 등)를 통해 별도로 확인하시기 바랍니다.", "seconds": 144.283, "index_seconds": 1.733, "model_calls": 6, "input_tokens": 2967, "output_tokens": 1777}

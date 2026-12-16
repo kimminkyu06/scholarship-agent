@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T074943_e6c920", "case": "unknown", "model": "gemini-3.8-flash", "code": "e9b6aecc", "message": "근로 장학금은 한 달에 얼마 받을 수 있나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.395}
+{"event": "model_call", "agent": "분석", "seconds": 2.562, "input_tokens": 503, "output_tokens": 153}
+{"event": "analysis", "seconds": 2.565, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 5.001, "input_tokens": 292, "output_tokens": 322}
+{"event": "tool_start", "call_id": "01a27dd4-3f71-7f43-923c-9579f7818801", "name": "ask_policy_agent", "arguments": "{'request': '근로 장학금 한 달 지급 금액 및 관련 규정'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 4.879, "input_tokens": 207, "output_tokens": 274}
+{"event": "tool_start", "call_id": "01a27dd4-5287-73e2-bc75-8c85daf660a0", "name": "search_policy", "arguments": "{'query': '근로 장학금'}"}
+{"event": "tool_end", "call_id": "01a27dd4-5287-73e2-bc75-8c85daf660a0", "seconds": 2.324, "result": "[scholarship_guide 1쪽] 4.2 가계 곤란 상담: 등록금 부담이 큰 학생은 학생지원팀(학생회관 1층)에서 가계 곤란 장학 상담을 받을\n수 있다. 가계 곤란 장학의 자격과 금액은 이 안내서에서 다루지 않는다.\n\n[scholarship_guide 1쪽] 2.4 중복 신청: 한 학기에 성적 장학은 한 번만 신청할 수 있다. 이미 신청한 학생은 신청 내역에서 처리\n상태를 확인한다.\n\n[scholarship_guide 1쪽] 3.1 확정: 장학금은 장학위원회 심사 후 확정된다. 학생지원 담당자와 안내 에이전트는 심사 전에 지급을\n약속하지 않는다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 1.794, "input_tokens": 659, "output_tokens": 130}
+{"event": "tool_end", "call_id": "01a27dd4-3f71-7f43-923c-9579f7818801", "seconds": 9.009, "result": "근로 장학금의 한 달 지급 금액 및 관련 규정에 대한 근거는 한빛 캠퍼스 성적 장학 안내 문서에 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.312, "input_tokens": 649, "output_tokens": 232}
+{"event": "research", "seconds": 16.334, "facts": "한빛 캠퍼스 성적 장학 안내 규정 문서에는 근로 장학금의 월 지급액 및 관련 규정에 대한 근거가 확인되지 않습니다. \n\n본 안내는 성적 장학에 관한 사항을 다루고 있으므로, 근로 장학금 관련 상세 기준 및 지급 금액은 학생지원팀 또는 해당 장학 담당 부서를 통해 확인하시기 바랍니다.", "evidence": {"record": null, "application": null, "articles": {"4.2": "[scholarship_guide 1쪽 4.2] 가계 곤란 상담", "2.4": "[scholarship_guide 1쪽 2.4] 중복 신청", "3.1": "[scholarship_guide 1쪽 3.1] 확정"}, "numbers": [1.0, 2.4, 3.1, 4.2]}}
+{"event": "model_call", "agent": "작성", "seconds": 5.46, "input_tokens": 664, "output_tokens": 360}
+{"event": "write", "seconds": 5.466, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "현재 한빛 캠퍼스 성적 장학 안내 문서에는 근로 장학금의 월 지급액 및 관련 규정에 대한 내용이 없어 답변을 드릴 수 없습니다. 근로 장학금 관련 상세 기준 및 지급 금액은 학생지원팀 또는 해당 장학 담당 부서를 통해 확인하시기 바랍니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "현재 한빛 캠퍼스 성적 장학 안내 문서에는 근로 장학금의 월 지급액 및 관련 규정에 대한 내용이 없어 답변을 드릴 수 없습니다. 근로 장학금 관련 상세 기준 및 지급 금액은 학생지원팀 또는 해당 장학 담당 부서를 통해 확인하시기 바랍니다.", "server": "조회하지 않음", "articles": ["4.2", "2.4", "3.1"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "터미널 입력"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "현재 한빛 캠퍼스 성적 장학 안내 문서에는 근로 장학금의 월 지급액 및 관련 규정에 대한 내용이 없어 답변을 드릴 수 없습니다. 근로 장학금 관련 상세 기준 및 지급 금액은 학생지원팀 또는 해당 장학 담당 부서를 통해 확인하시기 바랍니다.", "seconds": 30.321, "index_seconds": 1.691, "model_calls": 6, "input_tokens": 2974, "output_tokens": 1471}
