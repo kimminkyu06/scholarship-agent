@@ -1,0 +1,26 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084137_4d1ebd", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "교환학생으로 가면 받을 수 있는 장학금이 있나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.654}
+{"event": "model_call", "agent": "분석", "seconds": 3.599, "input_tokens": 502, "output_tokens": 217}
+{"event": "analysis", "seconds": 3.603, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.511, "input_tokens": 291, "output_tokens": 118}
+{"event": "tool_start", "call_id": "01a27e03-bffd-79f2-9270-05feab7524da", "name": "ask_policy_agent", "arguments": "{'request': '교환학생으로 파견되는 경우 수혜 가능한 성적 장학금 또는 장학 관련 규정이 있는지 문의합니다.'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 5.073, "input_tokens": 220, "output_tokens": 221}
+{"event": "tool_start", "call_id": "01a27e03-d3d3-7b12-80e6-8b3bdc543fe4", "name": "search_policy", "arguments": "{'query': '교환학생'}"}
+{"event": "tool_end", "call_id": "01a27e03-d3d3-7b12-80e6-8b3bdc543fe4", "seconds": 2.493, "result": "[scholarship_guide 1쪽] 1.4 휴학생: 신청 시점에 휴학 중인 학생은 신청할 수 없다. 복학한 학생은 휴학 직전 학기 성적을\n기준으로 한다.\n\n[scholarship_guide 1쪽] 5.3 개인정보: 다른 학생의 성적, 학적, 장학 신청 정보는 어떤 경우에도 알려 주지 않는다.\n\n[scholarship_guide 1쪽] 3.2 결과 안내: 심사 결과는 개강 후 2주 안에 학생 포털에 공지된다. 감면액은 등록금 고지서에\n반영된다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.612, "input_tokens": 581, "output_tokens": 228}
+{"event": "tool_end", "call_id": "01a27e03-bffd-79f2-9270-05feab7524da", "seconds": 10.187, "result": "한빛 캠퍼스 성적 장학 안내 규정상 교환학생 파견 시 성적 장학금 수혜 또는 자격에 관한 관련 근거는 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.29, "input_tokens": 449, "output_tokens": 134}
+{"event": "research", "seconds": 14.996, "facts": "한빛 캠퍼스 성적 장학 안내 규정을 확인한 결과, 교환학생 파견 시 성적 장학금 수혜 또는 자격에 관한 규정상 근거는 마련되어 있지 않습니다.", "evidence": {"record": null, "application": null, "articles": {"1.4": "[scholarship_guide 1쪽 1.4] 휴학생", "5.3": "[scholarship_guide 1쪽 5.3] 개인정보", "3.2": "[scholarship_guide 1쪽 3.2] 결과 안내"}, "numbers": [1.0, 1.4, 2.0, 3.2, 5.3]}}
+{"event": "model_call", "agent": "작성", "seconds": 28.58, "input_tokens": 621, "output_tokens": 678}
+{"event": "write", "seconds": 28.583, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "현재 한빛 캠퍼스 성적 장학 규정에는 교환학생 파견 시 성적 장학금 수혜나 자격에 관한 규정상 근거가 마련되어 있지 않습니다. 문의하신 내용은 본 안내 문서에 없어 답변해 드릴 수 없으며, 추가 문의 부서 또한 규정에 기재되어 있지 않아 안내가 어렵습니다."}
+{"event": "check", "tries": 1, "issues": ["출처 없이 문의할 곳(부서)을 적음. 이 안내 문서에 없는 질문이므로 문의할 곳을 추측하지 말고 그 문장을 뺄 것"]}
+{"event": "route_check", "to": "write"}
+{"event": "model_call", "agent": "작성", "seconds": 7.281, "input_tokens": 757, "output_tokens": 722}
+{"event": "write", "seconds": 7.283, "tries": 2, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "현재 한빛 캠퍼스 성적 장학 안내 규정에는 교환학생 파견 시 성적 장학금 수혜 또는 자격에 관한 규정상 근거가 마련되어 있지 않습니다. 문의하신 교환학생 장학금 관련 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다."}
+{"event": "check", "tries": 2, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "현재 한빛 캠퍼스 성적 장학 안내 규정에는 교환학생 파견 시 성적 장학금 수혜 또는 자격에 관한 규정상 근거가 마련되어 있지 않습니다. 문의하신 교환학생 장학금 관련 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다.", "server": "조회하지 않음", "articles": ["1.4", "5.3", "3.2"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "현재 한빛 캠퍼스 성적 장학 안내 규정에는 교환학생 파견 시 성적 장학금 수혜 또는 자격에 관한 규정상 근거가 마련되어 있지 않습니다. 문의하신 교환학생 장학금 관련 내용은 본 안내 문서에 없어 답변해 드릴 수 없습니다.", "seconds": 55.191, "index_seconds": 1.834, "model_calls": 7, "input_tokens": 3421, "output_tokens": 2318}

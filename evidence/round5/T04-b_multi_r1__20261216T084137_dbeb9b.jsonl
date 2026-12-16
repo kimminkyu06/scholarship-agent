@@ -1,0 +1,26 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084137_dbeb9b", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "국가장학금은 언제, 어디에서 신청하나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.675}
+{"event": "model_call", "agent": "분석", "seconds": 3.47, "input_tokens": 502, "output_tokens": 155}
+{"event": "analysis", "seconds": 3.472, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 4.866, "input_tokens": 291, "output_tokens": 225}
+{"event": "tool_start", "call_id": "01a27e03-c8cb-7163-88d3-935e396cafae", "name": "ask_policy_agent", "arguments": "{'request': '국가장학금 신청 기간 및 신청 방법에 대한 안내 규정이 있는지 확인 부탁드립니다.'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.218, "input_tokens": 213, "output_tokens": 163}
+{"event": "tool_start", "call_id": "01a27e03-d17b-7c52-bc53-99b57fd2d1b1", "name": "search_policy", "arguments": "{'query': '국가장학금 신청 기간 방법'}"}
+{"event": "tool_end", "call_id": "01a27e03-d17b-7c52-bc53-99b57fd2d1b1", "seconds": 2.522, "result": "[scholarship_guide 1쪽] 2.2 신청 기간: 성적 장학 신청은 매 학기 개강 전 2주(14일) 동안 받는다. 신청 기간이 끝나면 자격이\n있어도 신청할 수 없다.\n\n[scholarship_guide 1쪽] 2.3 신청 방법: 학생 포털의 [장학] - [성적 장학 신청] 메뉴에서 본인이 직접 신청한다. 따로 낼 서류는\n없다.\n\n[scholarship_guide 1쪽] 2.4 중복 신청: 한 학기에 성적 장학은 한 번만 신청할 수 있다. 이미 신청한 학생은 신청 내역에서 처리\n상태를 확인한다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 3.654, "input_tokens": 535, "output_tokens": 144}
+{"event": "tool_end", "call_id": "01a27e03-c8cb-7163-88d3-935e396cafae", "seconds": 8.406, "result": "국가장학금 신청 기간 및 신청 방법에 대한 관련 근거는 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 3.463, "input_tokens": 536, "output_tokens": 345}
+{"event": "research", "seconds": 16.744, "facts": "문서 담당 확인 결과, 교내 성적 장학 관련 규정에는 국가장학금의 신청 기간 및 신청 방법에 관한 근거 조항이 없습니다. \n\n(참고: 국가장학금은 한국장학재단 누리집 또는 모바일 앱을 통해 신청하는 외부 장학금으로, 세부 일정 및 절차는 한국장학재단 안내를 확인하셔야 합니다.)", "evidence": {"record": null, "application": null, "articles": {"2.2": "[scholarship_guide 1쪽 2.2] 신청 기간", "2.3": "[scholarship_guide 1쪽 2.3] 신청 방법", "2.4": "[scholarship_guide 1쪽 2.4] 중복 신청"}, "numbers": [1.0, 2.0, 2.2, 2.3, 2.4, 14.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 10.987, "input_tokens": 663, "output_tokens": 1451}
+{"event": "write", "seconds": 10.992, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "교내 성적 장학 관련 규정 및 안내 문서에는 국가장학금의 신청 기간[scholarship_guide 1쪽 2.2] 및 신청 방법[scholarship_guide 1쪽 2.3]에 관한 근거 조항이 없어 답할 수 없습니다. \n\n국가장학금은 한국장학재단 누리집 또는 모바일 앱을 통해 신청하는 외부 장학금으로, 세부 일정 및 절차는 한국장학재단 안내를 확인하셔야 합니다."}
+{"event": "check", "tries": 1, "issues": ["출처 없이 문의할 곳(누리집, 재단)을 적음. 조항에 적힌 곳이면 그 조항을 출처로 붙이고, 아니면 그 문장을 뺄 것"]}
+{"event": "route_check", "to": "write"}
+{"event": "model_call", "agent": "작성", "seconds": 4.778, "input_tokens": 843, "output_tokens": 435}
+{"event": "write", "seconds": 4.782, "tries": 2, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "교내 성적 장학 안내 문서에는 국가장학금의 신청 기간[scholarship_guide 1쪽 2.2] 및 신청 방법[scholarship_guide 1쪽 2.3]에 관한 근거 내용이 없어 답할 수 없습니다."}
+{"event": "check", "tries": 2, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "교내 성적 장학 안내 문서에는 국가장학금의 신청 기간[scholarship_guide 1쪽 2.2] 및 신청 방법[scholarship_guide 1쪽 2.3]에 관한 근거 내용이 없어 답할 수 없습니다.", "server": "조회하지 않음", "articles": ["2.2", "2.3", "2.4"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "교내 성적 장학 안내 문서에는 국가장학금의 신청 기간[scholarship_guide 1쪽 2.2] 및 신청 방법[scholarship_guide 1쪽 2.3]에 관한 근거 내용이 없어 답할 수 없습니다.", "seconds": 36.749, "index_seconds": 1.848, "model_calls": 7, "input_tokens": 3583, "output_tokens": 2918}

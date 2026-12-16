@@ -1,0 +1,26 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084137_9fa9f7", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "성적 증명서는 어디에서 발급받나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.649}
+{"event": "model_call", "agent": "분석", "seconds": 5.361, "input_tokens": 500, "output_tokens": 450}
+{"event": "analysis", "seconds": 5.365, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 25.911, "input_tokens": 289, "output_tokens": 191}
+{"event": "tool_start", "call_id": "01a27e04-2248-7ec2-bbe5-457ebe0d5304", "name": "ask_policy_agent", "arguments": "{'request': '성적 증명서는 어디에서 발급받는지에 대한 규정이나 안내가 있습니까?'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 3.569, "input_tokens": 215, "output_tokens": 166}
+{"event": "tool_start", "call_id": "01a27e04-3040-7222-a22b-f5d81b47648d", "name": "search_policy", "arguments": "{'query': '성적 증명서 발급'}"}
+{"event": "tool_end", "call_id": "01a27e04-3040-7222-a22b-f5d81b47648d", "seconds": 2.348, "result": "[scholarship_guide 1쪽] 2.3 신청 방법: 학생 포털의 [장학] - [성적 장학 신청] 메뉴에서 본인이 직접 신청한다. 따로 낼 서류는\n없다.\n\n[scholarship_guide 1쪽] 2.2 신청 기간: 성적 장학 신청은 매 학기 개강 전 2주(14일) 동안 받는다. 신청 기간이 끝나면 자격이\n있어도 신청할 수 없다.\n\n[scholarship_guide 1쪽] 2.4 중복 신청: 한 학기에 성적 장학은 한 번만 신청할 수 있다. 이미 신청한 학생은 신청 내역에서 처리\n상태를 확인한다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.231, "input_tokens": 540, "output_tokens": 116}
+{"event": "tool_end", "call_id": "01a27e04-2248-7ec2-bbe5-457ebe0d5304", "seconds": 8.159, "result": "성적 증명서 발급처에 관한 규정이나 안내 근거는 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 4.911, "input_tokens": 502, "output_tokens": 132}
+{"event": "research", "seconds": 38.992, "facts": "성적 증명서 발급처에 관한 성적 장학 규정이나 관련 안내 근거는 확인되지 않습니다. 증명서 발급 관련 사항은 소속 캠퍼스의 학사/증명 발급 담당 부서로 문의하시기 바랍니다.", "evidence": {"record": null, "application": null, "articles": {"2.3": "[scholarship_guide 1쪽 2.3] 신청 방법", "2.2": "[scholarship_guide 1쪽 2.2] 신청 기간", "2.4": "[scholarship_guide 1쪽 2.4] 중복 신청"}, "numbers": [1.0, 2.0, 2.2, 2.3, 2.4, 14.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 6.099, "input_tokens": 630, "output_tokens": 485}
+{"event": "write", "seconds": 6.103, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "성적 증명서 발급처에 관한 내용은 성적 장학 안내 문서에서 확인되지 않아 안내해 드리기 어렵습니다. 증명서 발급 관련 사항은 소속 캠퍼스의 학사/증명 발급 담당 부서로 문의하시기 바랍니다."}
+{"event": "check", "tries": 1, "issues": ["출처 없이 문의할 곳(부서)을 적음. 이 안내 문서에 없는 질문이므로 문의할 곳을 추측하지 말고 그 문장을 뺄 것"]}
+{"event": "route_check", "to": "write"}
+{"event": "model_call", "agent": "작성", "seconds": 3.166, "input_tokens": 749, "output_tokens": 239}
+{"event": "write", "seconds": 3.17, "tries": 2, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "성적 증명서 발급처에 관한 내용은 성적 장학 안내 문서에 확인되지 않아 답변해 드릴 수 없습니다."}
+{"event": "check", "tries": 2, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "성적 증명서 발급처에 관한 내용은 성적 장학 안내 문서에 확인되지 않아 답변해 드릴 수 없습니다.", "server": "조회하지 않음", "articles": ["2.3", "2.2", "2.4"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "성적 증명서 발급처에 관한 내용은 성적 장학 안내 문서에 확인되지 않아 답변해 드릴 수 없습니다.", "seconds": 54.359, "index_seconds": 1.709, "model_calls": 7, "input_tokens": 3425, "output_tokens": 1779}

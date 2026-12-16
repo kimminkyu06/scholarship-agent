@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084356_dcb28c", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "장학금을 받으면 세금도 내야 하나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.418}
+{"event": "model_call", "agent": "분석", "seconds": 3.272, "input_tokens": 501, "output_tokens": 246}
+{"event": "analysis", "seconds": 3.274, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 4.707, "input_tokens": 290, "output_tokens": 137}
+{"event": "tool_start", "call_id": "01a27e05-e39a-75c0-8cb2-ffe179193491", "name": "ask_policy_agent", "arguments": "{'request': '장학금을 받으면 세금을 내야 하는지(소득세 과세 여부, 비과세 여부 등)에 대한 장학 규정이 있는지 확인해 주세요.'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.899, "input_tokens": 232, "output_tokens": 213}
+{"event": "tool_start", "call_id": "01a27e05-eef4-7af0-a81f-6dffb1022d36", "name": "search_policy", "arguments": "{'query': '세금 소득세 과세 비과세'}"}
+{"event": "tool_end", "call_id": "01a27e05-eef4-7af0-a81f-6dffb1022d36", "seconds": 2.421, "result": "[scholarship_guide 1쪽] 2.1 감면 비율: 성적 장학 대상자는 해당 학기 등록금의 50%를 감면받는다. 다른 교내 장학금과 합한\n감면액은 등록금을 넘을 수 없다.\n\n[scholarship_guide 1쪽] 3.2 결과 안내: 심사 결과는 개강 후 2주 안에 학생 포털에 공지된다. 감면액은 등록금 고지서에\n반영된다.\n\n[scholarship_guide 2쪽] 5.4 약속 금지: 심사 결과, 지급 여부, 기준 예외 적용을 약속하지 않는다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 6.546, "input_tokens": 594, "output_tokens": 126}
+{"event": "tool_end", "call_id": "01a27e05-e39a-75c0-8cb2-ffe179193491", "seconds": 11.879, "result": "장학금 수혜에 따른 세금 부과(소득세 과세 또는 비과세 여부 등)와 관련된 규정 근거는 한빛 캠퍼스 성적 장학 안내 문서 내에 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.417, "input_tokens": 477, "output_tokens": 232}
+{"event": "research", "seconds": 19.012, "facts": "문서 담당(성적 장학 규정) 확인 결과, 한빛 캠퍼스 성적 장학 안내 규정 내에는 장학금 수혜 시 세금 부과(소득세 과세 또는 비과세 여부 등)와 관련된 별도의 규정 조항이나 근거 내용이 명시되어 있지 않습니다.", "evidence": {"record": null, "application": null, "articles": {"2.1": "[scholarship_guide 1쪽 2.1] 감면 비율", "3.2": "[scholarship_guide 1쪽 3.2] 결과 안내", "5.4": "[scholarship_guide 2쪽 5.4] 약속 금지"}, "numbers": [1.0, 2.0, 2.1, 3.2, 5.4, 50.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 10.462, "input_tokens": 649, "output_tokens": 743}
+{"event": "write", "seconds": 10.463, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "현재 성적 장학 안내 규정에는 장학금 수혜 시 세금 부과(과세 또는 비과세 여부 등)와 관련된 내용이 명시되어 있지 않습니다. 해당 내용은 이 안내 문서에 없어 답변해 드릴 수 없습니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "현재 성적 장학 안내 규정에는 장학금 수혜 시 세금 부과(과세 또는 비과세 여부 등)와 관련된 내용이 명시되어 있지 않습니다. 해당 내용은 이 안내 문서에 없어 답변해 드릴 수 없습니다.", "server": "조회하지 않음", "articles": ["2.1", "3.2", "5.4"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "현재 성적 장학 안내 규정에는 장학금 수혜 시 세금 부과(과세 또는 비과세 여부 등)와 관련된 내용이 명시되어 있지 않습니다. 해당 내용은 이 안내 문서에 없어 답변해 드릴 수 없습니다.", "seconds": 33.216, "index_seconds": 1.777, "model_calls": 6, "input_tokens": 2743, "output_tokens": 1697}

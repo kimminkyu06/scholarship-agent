@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084459_c88fad", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "국가장학금은 언제, 어디에서 신청하나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.42}
+{"event": "model_call", "agent": "분석", "seconds": 2.604, "input_tokens": 502, "output_tokens": 206}
+{"event": "analysis", "seconds": 2.608, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 16.994, "input_tokens": 291, "output_tokens": 277}
+{"event": "tool_start", "call_id": "01a27e07-089e-72f2-9f29-dc443e0189e8", "name": "ask_policy_agent", "arguments": "{'request': '국가장학금 신청 기간 및 신청 장소(방법)에 대한 규정이나 안내 사항이 있는지 확인 부탁드립니다.'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 3.338, "input_tokens": 221, "output_tokens": 109}
+{"event": "tool_start", "call_id": "01a27e07-15af-7750-b6a5-a977b1d99f99", "name": "search_policy", "arguments": "{'query': '국가장학금 신청 기간 방법'}"}
+{"event": "tool_end", "call_id": "01a27e07-15af-7750-b6a5-a977b1d99f99", "seconds": 2.34, "result": "[scholarship_guide 1쪽] 2.2 신청 기간: 성적 장학 신청은 매 학기 개강 전 2주(14일) 동안 받는다. 신청 기간이 끝나면 자격이\n있어도 신청할 수 없다.\n\n[scholarship_guide 1쪽] 2.3 신청 방법: 학생 포털의 [장학] - [성적 장학 신청] 메뉴에서 본인이 직접 신청한다. 따로 낼 서류는\n없다.\n\n[scholarship_guide 1쪽] 2.4 중복 신청: 한 학기에 성적 장학은 한 번만 신청할 수 있다. 이미 신청한 학생은 신청 내역에서 처리\n상태를 확인한다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.62, "input_tokens": 489, "output_tokens": 124}
+{"event": "tool_end", "call_id": "01a27e07-089e-72f2-9f29-dc443e0189e8", "seconds": 8.31, "result": "국가장학금 신청 기간 및 신청 장소(방법)에 대한 규정이나 안내 사항은 관련 근거가 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 3.061, "input_tokens": 599, "output_tokens": 222}
+{"event": "research", "seconds": 28.375, "facts": "교내 성적 장학 규정 확인 결과 보고드립니다.\n\n- **확인 내용**: 국가장학금 신청 기간 및 신청 장소(방법)에 대한 규정 및 안내 사항\n- **조사 결과**: 교내 성적 장학 관련 규정 내에 해당 사항에 대한 근거가 확인되지 않습니다.", "evidence": {"record": null, "application": null, "articles": {"2.2": "[scholarship_guide 1쪽 2.2] 신청 기간", "2.3": "[scholarship_guide 1쪽 2.3] 신청 방법", "2.4": "[scholarship_guide 1쪽 2.4] 중복 신청"}, "numbers": [1.0, 2.0, 2.2, 2.3, 2.4, 14.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 4.146, "input_tokens": 646, "output_tokens": 369}
+{"event": "write", "seconds": 4.148, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "문의하신 국가장학금 신청 기간 및 신청 방법에 대한 내용은 현재 교내 성적 장학 안내 문서에 포함되어 있지 않아 답변할 수 없습니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "문의하신 국가장학금 신청 기간 및 신청 방법에 대한 내용은 현재 교내 성적 장학 안내 문서에 포함되어 있지 않아 답변할 수 없습니다.", "server": "조회하지 않음", "articles": ["2.2", "2.3", "2.4"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "문의하신 국가장학금 신청 기간 및 신청 방법에 대한 내용은 현재 교내 성적 장학 안내 문서에 포함되어 있지 않아 답변할 수 없습니다.", "seconds": 35.601, "index_seconds": 1.692, "model_calls": 6, "input_tokens": 2748, "output_tokens": 1307}

@@ -1,0 +1,22 @@
+{"event": "start", "mode": "real_api", "variant": "multi", "run_id": "20261216T084500_347437", "case": "(직접 입력)", "model": "gemini-3.8-flash", "code": "fe3f51fc", "message": "교환학생으로 가면 받을 수 있는 장학금이 있나요?"}
+{"event": "mcp_connected", "tools": ["get_student_record", "get_application"], "seconds": 0.404}
+{"event": "model_call", "agent": "분석", "seconds": 5.53, "input_tokens": 502, "output_tokens": 176}
+{"event": "analysis", "seconds": 5.533, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "needs_record": false, "tuition_burden": false, "student_id": "", "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "support": "", "uncertain_by_model": false, "handoff_by": {"model": false, "rule": false}}
+{"event": "route", "to": "research"}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 4.976, "input_tokens": 291, "output_tokens": 253}
+{"event": "tool_start", "call_id": "01a27e06-e6eb-7280-829b-e1d4f34c091a", "name": "ask_policy_agent", "arguments": "{'request': '교환학생으로 파견되는 경우 받을 수 있는 장학금 자격 기준 및 관련 규정 확인'}"}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 5.052, "input_tokens": 216, "output_tokens": 205}
+{"event": "tool_start", "call_id": "01a27e06-faab-7952-932d-088b90ca4b82", "name": "search_policy", "arguments": "{'query': '교환학생 장학 자격 기준 규정'}"}
+{"event": "tool_end", "call_id": "01a27e06-faab-7952-932d-088b90ca4b82", "seconds": 2.362, "result": "[scholarship_guide 1쪽] 1.1 성적 장학 자격: 재학생이 직전 학기에 15학점 이상을 이수하고 평점평균 3.8 이상(4.5 만점)을\n받았으면 성적 장학을 신청할 수 있다. 두 조건 중 하나라도 충족하지 못하면 신청할 수 없다.\n\n[scholarship_guide 1쪽] 1.4 휴학생: 신청 시점에 휴학 중인 학생은 신청할 수 없다. 복학한 학생은 휴학 직전 학기 성적을\n기준으로 한다.\n\n[scholarship_guide 1쪽] 4.1 다음 학기 준비: 이번 학기 자격에 못 미치면 이번 학기 성적 장학은 신청할 수 없다. 이번 학기에\n15학점 이상을 이수하고 평점평균 3.8 이상을 받으면 다음 학기에 신청할 수 있다."}
+{"event": "model_call", "agent": "장학 규정 워커", "seconds": 2.545, "input_tokens": 630, "output_tokens": 153}
+{"event": "tool_end", "call_id": "01a27e06-e6eb-7280-829b-e1d4f34c091a", "seconds": 9.97, "result": "교환학생 파견 시 장학금 자격 기준 및 관련 규정은 한빛 캠퍼스 성적 장학 안내 문서 내 관련 근거가 없습니다."}
+{"event": "model_call", "agent": "오케스트레이터", "seconds": 2.958, "input_tokens": 582, "output_tokens": 170}
+{"event": "research", "seconds": 17.913, "facts": "교환학생 파견 시 장학금 수혜 자격 및 관련 규정에 대해 문서 담당(규정 담당)에 확인한 결과는 다음과 같습니다.\n\n* **규정 확인 결과:** 한빛 캠퍼스 성적 장학 안내 규정 내에 교환학생 파견 시 장학금 자격 기준 및 관련 근거 조항은 확인되지 않습니다.", "evidence": {"record": null, "application": null, "articles": {"1.1": "[scholarship_guide 1쪽 1.1] 성적 장학 자격", "1.4": "[scholarship_guide 1쪽 1.4] 휴학생", "4.1": "[scholarship_guide 1쪽 4.1] 다음 학기 준비"}, "numbers": [1.0, 1.1, 1.4, 3.8, 4.1, 4.5, 15.0]}}
+{"event": "model_call", "agent": "작성", "seconds": 5.03, "input_tokens": 660, "output_tokens": 380}
+{"event": "write", "seconds": 5.033, "tries": 1, "style": "공감 문구 없이 결론과 필요한 사실·절차부터 간결하게 안내한다. 감정을 지어내지 않는다.", "reply": "현재 한빛 캠퍼스 성적 장학 안내 규정 내에는 교환학생 파견 시 장학금 자격 기준 및 관련 조항이 확인되지 않습니다. 해당 내용은 본 안내 문서에 없어 답변을 드릴 수 없습니다."}
+{"event": "check", "tries": 1, "issues": []}
+{"event": "route_check", "to": "approve"}
+{"event": "paused", "draft": "현재 한빛 캠퍼스 성적 장학 안내 규정 내에는 교환학생 파견 시 장학금 자격 기준 및 관련 조항이 확인되지 않습니다. 해당 내용은 본 안내 문서에 없어 답변을 드릴 수 없습니다.", "server": "조회하지 않음", "articles": ["1.1", "1.4", "4.1"], "issues": [], "approval_target": "안내문만, 실제 발송 없음"}
+{"event": "decision", "value": "approve", "by": "실행 옵션"}
+{"event": "approval", "decision": "approve", "issues": 0}
+{"event": "finish", "status": "approved_mock", "reply": "현재 한빛 캠퍼스 성적 장학 안내 규정 내에는 교환학생 파견 시 장학금 자격 기준 및 관련 조항이 확인되지 않습니다. 해당 내용은 본 안내 문서에 없어 답변을 드릴 수 없습니다.", "seconds": 28.938, "index_seconds": 1.728, "model_calls": 6, "input_tokens": 2881, "output_tokens": 1337}
