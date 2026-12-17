@@ -70,7 +70,7 @@ python3 -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-모델은 `gemini-3.8-flash`(temperature 0), 임베딩은 `gemini-embedding-001`이다. `config.py`에서 바꿀 수 있다.
+모델은 `gemini-3.8-flash`, 임베딩은 `gemini-embedding-001`이다. `config.py`에서 바꿀 수 있다. 코드는 temperature를 0으로 지정하지만, [구글 문서](https://aistudio.google.com/docs/whats-new-gemini-3.6)에 따르면 Gemini 3.6 Flash부터는 이 값을 무시한다.
 
 ## 4. 먼저 해 볼 것
 
@@ -168,8 +168,8 @@ python3 summarize_results.py evidence/my_run --reply --pair
 python3 run_experiments.py my_run --only T04 T04-b T04-c T04-d T04-e --variants multi --reps 6 --jobs 4
 ```
 
-- temperature를 0으로 두어도 실행마다 답이 조금씩 다르므로 같은 횟수가 나오지 않을 수 있다.
-- 멀티 에이전트는 싱글보다 약 2.3배 느리다(중앙값 50.7초와 21.9초). 대부분 오케스트레이터와 워커가 보고를 주고받는 시간이다.
-- 모델 응답은 60초까지 기다리고 2번 다시 시도한다. 그래도 실패하거나 MCP 서버가 뜨지 않으면 답을 만들지 않고 `error` 상태로 안내를 보류한다.
+- 같은 질문도 실행마다 답이 조금씩 다르므로 같은 횟수가 나오지 않을 수 있다. temperature를 0으로 지정했지만 이 모델은 그 값을 쓰지 않는다(3절).
+- 멀티 에이전트는 싱글보다 약 2.3배 느리다(중앙값 50.7초와 21.9초). 그 가운데 61%는 오케스트레이터와 워커가 보고를 주고받는 조사 단계이다.
+- 모델 응답은 60초까지 기다리고, 넘으면 답을 만들지 않고 `error` 상태로 안내를 보류한다. 사용량 제한(429)이나 서버 혼잡(503) 같은 오류에는 한 번 더 요청해 보고, 그래도 실패하면 마찬가지로 보류한다. MCP 서버가 뜨지 않을 때도 같다.
 - 감정·이관 문장의 라벨은 AI의 도움을 받아 정한 것이며 여러 사람이 매긴 정답이 아니다. 공감 응대가 실제로 도움이 되는지도 사람에게 평가받지 않았다.
 
